@@ -13,11 +13,12 @@ The skill is built for two audiences: developers who worked on the original Magi
 
 ## The Developer Guide is the primary how-to source
 
-These reference files explain how migrated code **works**. The bulk of the **how-to** knowledge — the step-by-step procedures, the exercises, the tooling workflows — lives in Firefly's Developer Guide training material, and when it is available locally you should read the relevant section there rather than working from inference:
+These reference files explain how migrated code **works**. The bulk of the **how-to** knowledge — the step-by-step procedures, the exercises, the tooling workflows — lives in Firefly's Developer Guide training material. Read the relevant section rather than working from inference.
 
-```
-c:\repos\firefly-doc\10-Developer-Guide
-```
+**Where to read it, and what to link to.** Customers do not have a local copy of the docs, so never assume one and **never give a trainee a local file path or a `c:\repos\...` link**.
+- **Read from** (markdown source, path `10-Developer-Guide/...`): <https://github.com/fireflymigration/firefly-doc>. If a local clone happens to exist (e.g. `c:\repos\firefly-doc\10-Developer-Guide`), reading it is fine.
+- **Link to** (what you give the trainee): the website <https://doc.fireflymigration.com/> as HTML. Each article is a flat page named after its markdown file: lower-case, numeric prefix removed, underscores/spaces as hyphens, `.html` extension. For a folder's `index.md` use the folder name. Verified examples: `20_More-On-Relation.md` → <https://doc.fireflymigration.com/more-on-relation.html>, `40_Filtering-Data` → `filtering-data.html`, `50_Sorting-Data` → `sorting-data.html`, `60_Relations` → `relations.html`, `15-UI-Controller` → `ui-controller.html`. Check a guessed URL returns 200 and the right `<title>` (a wrong page returns 404) before giving it.
+- This is consistent with the rule not to show number prefixes: the website URLs have none.
 
 26 sections, ~300 markdown files. Most articles come with a video and a worked exercise plus its expected result. Sections, in training order:
 
@@ -155,6 +156,10 @@ In the Northwind training, `Northwind.sln` (Standard) contains only `Northwind`,
 ## Training: only use concepts already taught
 
 When walking a trainee through the Developer Guide, follow its order and use only concepts they have already covered. Don't put an untaught concept (e.g. `Columns.Add`, `From`, `OrderBy`, `BindValue`, handlers) in an exercise, hint or question. If one appears in code you are explaining (e.g. `ShowProducts`), name it, give a one-line meaning, and say which later section teaches it, e.g. "covered in Getting Data From the Database". Keep questions and experiments to things taught so far. If the trainee points out you went ahead, acknowledge it plainly and drop the question.
+
+## Training: relations, sort and `Reversed`
+
+The guide's `more-on-relation.html` now explains that a relation's sort and `Reversed` matter only when the relation can match several rows (its Shippers example is many-to-one, so they change nothing there, and it gives "the customer's last order" as the real case). Don't give an exercise that asks the trainee to observe an effect on a many-to-one relation; use the customer's-last-order case for relation-ordering exercises.
 
 ## `Title` vs the view's `Text`
 
