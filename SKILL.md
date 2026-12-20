@@ -157,9 +157,25 @@ In the Northwind training, `Northwind.sln` (Standard) contains only `Northwind`,
 
 When walking a trainee through the Developer Guide, follow its order and use only concepts they have already covered. Don't put an untaught concept (e.g. `Columns.Add`, `From`, `OrderBy`, `BindValue`, handlers) in an exercise, hint or question. If one appears in code you are explaining (e.g. `ShowProducts`), name it, give a one-line meaning, and say which later section teaches it, e.g. "covered in Getting Data From the Database". Keep questions and experiments to things taught so far. If the trainee points out you went ahead, acknowledge it plainly and drop the question.
 
+## Training: where to put the trainee's code
+
+The guide's exercises use a **flat `Exercises` folder in the `Northwind` project** (created in step 6 of the "Getting data" exercise; namespace `Northwind.Exercises`), with sub-folders only where an exercise asks for one (e.g. `SelectionList`, `KeepViewVisibleAfterExit`) or a folder in another project for cross-project exercises. The only exception is the first article "Creating a simple screen" and its follow-up demos: they use `Training\SimpleScreen`, but the article never tells the trainee to create those folders. The names appear only in its menu-call code sample (`new Training.SimpleScreen.ShowOrders().Run();`). So: for the first demo, say explicitly to create `Training` and then `SimpleScreen`; from the "Getting data" exercise on, say to create `Exercises` and put the controllers directly in it. Don't invent other folders (e.g. `Training\SummaryExercise`).
+
 ## Training: relations, sort and `Reversed`
 
 The guide's `more-on-relation.html` now explains that a relation's sort and `Reversed` matter only when the relation can match several rows (its Shippers example is many-to-one, so they change nothing there, and it gives "the customer's last order" as the real case). Don't give an exercise that asks the trainee to observe an effect on a many-to-one relation; use the customer's-last-order case for relation-ordering exercises.
+
+## Training: `Message` errors vs warnings
+
+In `OnSavingRow` (and similar), **errors stop the flow, warnings only inform**. `Message.ShowError` and `Message.ShowErrorInStatusBar` abort the save: the row stays and the user can't move on until the value is fixed. `Message.ShowWarning` and `Message.ShowWarningInStatusBar` just inform: the user can continue and the row saves. This was confirmed by a trainee running it. State it up front when teaching the `Message` class; don't present it as uncertain or ask the trainee to discover it. (The guide's Message Class article itself doesn't say this.)
+
+## Training: Extract Method exercises, statement vs expression
+
+When asking a trainee to "extract the check" into a method with a return value, say explicitly to **select only the condition inside the `if ( )`**, not the whole `if` statement. Extracting a statement gives a `void` method (no `return`); extracting an expression gives a value-returning method (`bool` + `return`). A trainee who extracted the whole `if` got `void` because my wording was ambiguous. Also give the expected result code up front.
+
+## Training: show complete code fragments
+
+When explaining a snippet to a trainee, never mention a variable or member (e.g. `start.EndOfYear`) without showing where it's declared. Show the full lines from the guide (including `var start = new Date(...)`), and say in one line what `var` or any other C# keyword means if it hasn't been taught yet.
 
 ## `Title` vs the view's `Text`
 
