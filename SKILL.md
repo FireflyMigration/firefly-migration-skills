@@ -177,6 +177,18 @@ When asking a trainee to "extract the check" into a method with a return value, 
 
 When explaining a snippet to a trainee, never mention a variable or member (e.g. `start.EndOfYear`) without showing where it's declared. Show the full lines from the guide (including `var start = new Date(...)`), and say in one line what `var` or any other C# keyword means if it hasn't been taught yet.
 
+## Training: check what the trainee already has before each exercise
+
+Every column, table, class or control an exercise uses must either already exist in the trainee's code or be added by an explicit step in that exercise. Before writing the exercise, **read the trainee's actual files** (entity, controller, view `.Designer.cs`) and compare them with every name the exercise mentions. Don't rely on what you think you told them. This matters most when a section is split into parts or a guide exercise is moved to another screen. Two real misses: an index on `Students.FirstName` when only `Id` and `LastName` had been given, and binding the color of a `Freight` textbox that wasn't in the grid.
+
+For the `Students` entity, give all three columns from the start: `Id`, `LastName`, `FirstName` (the guide adds the names in `using-snippet-to-add-column.html`; the index and type articles depend on them).
+
+When an exercise adds a column to an entity whose table already exists, also say how to update the table: for practice data, Drop Table and Create Table in the Entities tool, which deletes its rows.
+
+## Training: exercises with fixed dates
+
+The guide's date exercises assume the classic Northwind dates (1996-1997). If a trainee gets an empty grid after a date filter and their code is correct, check the actual date range in their database (e.g. `select min(OrderDate), max(OrderDate) from Orders` via `sqlcmd`) before assuming a code error. One trainee's database had every date shifted +26 years; that is specific to that database, not a general rule, so don't tell trainees to shift dates without checking.
+
 ## `Title` vs the view's `Text`
 
 Controller `Title = "..."` is the program's **name/identity** (the original Magic task name), used by `Prog()`, logs and some messages (e.g. `UserMethods` returns `task.Title`). It does **not** set the window caption. The caption the user sees is the **view's `Text`** (in the `.Designer.cs`, `this.Text = "..."`, or via the VS Properties window). When a trainee wants to change what the window shows, change `Text` in the view; leave `Title` alone. Never suggest `Title` as a way to change the visible caption. If unsure how a framework property behaves, check ENV source/references before proposing it as an experiment.
