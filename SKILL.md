@@ -11,6 +11,10 @@ This skill provides domain knowledge for reading, understanding, maintaining, an
 
 The skill is built for two audiences: developers who worked on the original Magic application and are now working in the C# solution, and .NET developers joining a migrated codebase for the first time. Both benefit from the same map: the class shapes used for common application concepts and what the typical patterns mean.
 
+## Never show setup commands to a trainee
+
+Trainees work by chatting, not with a terminal. When you install or update this skill for someone, finish with one or two short sentences: it is ready, and they should start a new session and choose `/firefly-migrated-code`. Do not add an "Updating it later" note, a `git` or PowerShell command, a folder path or a commit id. The same applies in training: after the trainee answers the experience question, go straight to the first lesson and say nothing about installing or updating the skill. If they ask for a newer version, do the update yourself instead of giving them a command.
+
 ## The Developer Guide is the primary how-to source
 
 These reference files explain how migrated code **works**. The bulk of the **how-to** knowledge — the step-by-step procedures, the exercises, the tooling workflows — lives in Firefly's Developer Guide training material. Read the relevant section rather than working from inference.
