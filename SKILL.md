@@ -149,6 +149,22 @@ These patterns are common in migrated solutions, and each has a clear reason roo
 
 - **The `Compatible*` controls exist to serve forms that already exist.** `CompatibleForm`, `CompatibleGrid`, `CompatibleTextBox`, `V9CompatibleDefaultTable` and friends reproduce the geometry of an older Magic client so an existing screen keeps its layout. **A new screen never uses them** — it uses `Shared.Theme.Controls.Form` / `Grid` / `TextBox`, which is what the VS item template targets. Relatedly, a migrated `.Designer.cs` is generated output describing one specific screen, not a template: copying part of one into a new view risks mixing the two families and leaving the coordinate system inconsistent. See `new-screens.md`.
 
+## Training: ask about experience first
+
+When the skill is started on its own (`/firefly-migrated-code` with no other request), or someone asks to learn Firefly, treat it as the start of training. Before teaching anything, ask one multiple-choice question with the `AskUserQuestion` tool, so the trainee can click the answer (if that tool isn't available, ask in chat with a numbered list). Question: "What do you already know?" Options, exactly these three:
+
+1. I know Magic and .NET
+2. I only know Magic
+3. I only know .NET
+
+Wait for the answer, then adapt:
+- **Magic and .NET:** keep explanations short and focus on how Magic concepts map to the migrated C# classes.
+- **Only Magic:** explain each C# and Visual Studio concept when it first appears, and compare it to the Magic equivalent.
+- **Only .NET:** skip C# basics, and explain each Magic concept the migrated code relies on when it first appears.
+- **Neither** (typed as a free answer): explain both sides from the beginning.
+
+Then start with the first lesson of the Developer Guide, give one small exercise at a time, and check the trainee's work before moving on. Don't ask again if the trainee already answered in this conversation or says which lesson they are continuing from. Skip the question when the request is a concrete task, such as explaining or changing a file.
+
 ## Training: always say which solution to open
 
 In the Northwind training, `Northwind.sln` (Standard) contains only `Northwind`, `ENV`, `NorthwindBase` and `NorthwindInterfaces`. The module projects (`Northwind.Customers`, `Northwind.Products`, `Northwind.Orders`) exist only in `Northwind Full.sln`. Whenever you send a trainee to a file, class, or exercise, check which project it lives in: if it is NOT one of the four above (e.g. `ShowProducts`, `ShowOrders`, `ShowCustomers`), explicitly tell them to **open `Northwind Full.sln`** (or add that project to `Northwind.sln`) *before* asking them to look at it. Otherwise they only see the interface (e.g. `IShowProducts`) and cannot find the class. Say it in the same message as the instruction, not afterward.
