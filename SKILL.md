@@ -205,6 +205,25 @@ For the `Students` entity, give all three columns from the start: `Id`, `LastNam
 
 When an exercise adds a column to an entity whose table already exists, also say how to update the table: for practice data, Drop Table and Create Table in the Entities tool, which deletes its rows.
 
+## Training: let the trainee see when Firefly calls their code
+
+Much of Firefly works by calling the trainee's code for them, which is hard to grasp from an explanation alone. When the trainee does not understand when or why their code runs (they ask, are surprised by a result, or expected something else), add a short step, "see when Firefly calls your method", that writes a line to Visual Studio's Output window. Use it readily in that case, since a trainee found it very helpful, but don't add it to every exercise when things are already clear. Good places: a method passed to `BindValue`, a method bound to a control's data or color, life-cycle methods (`OnStart`, `OnEnterRow`, `OnSavingRow`), and later handlers and business processes.
+
+```csharp
+public Date GetEndOfMonthOfFromDate()
+{
+    System.Diagnostics.Debug.WriteLine("Calculating ToDate");
+    return FromDate.EndOfMonth;
+}
+```
+
+- Say how to see it: run with **F5** (not Ctrl+F5) in the Debug configuration, then **View > Output**.
+- Say what to do on the screen and what to look for, e.g. "change `FromDate` and press Tab: the line appears again, although your code never calls the method".
+- In code that runs per row, include a value that identifies the row, e.g. `Debug.WriteLine("Entering order " + Orders.OrderID)`.
+- Don't promise an exact number of calls unless you have checked it; Firefly may call a method more often than expected.
+- A one-line lambda needs `{ }` and `return` before a `Debug.WriteLine` can be added. Show the full multi-line form.
+- Keep it to one such step at a time, and tell the trainee to remove the line afterwards.
+
 ## Training: exercises with fixed dates
 
 The guide's date exercises assume the classic Northwind dates (1996-1997). If a trainee gets an empty grid after a date filter and their code is correct, check the actual date range in their database (e.g. `select min(OrderDate), max(OrderDate) from Orders` via `sqlcmd`) before assuming a code error. One trainee's database had every date shifted +26 years; that is specific to that database, not a general rule, so don't tell trainees to shift dates without checking.
